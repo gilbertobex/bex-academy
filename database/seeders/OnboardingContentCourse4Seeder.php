@@ -77,7 +77,8 @@ class OnboardingContentCourse4Seeder extends Seeder
 
             foreach ($lessonData['blocks'] as $blockIndex => $blockData) {
                 ContentBlock::create([
-                    'lesson_id' => $lesson->id,
+                    'blockable_id' => $lesson->id,
+                    'blockable_type' => Lesson::class,
                     'type' => $blockData['type'],
                     'content' => $blockData['content'],
                     'order' => $blockIndex + 1,

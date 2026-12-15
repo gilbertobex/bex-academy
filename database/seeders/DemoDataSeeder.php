@@ -119,9 +119,9 @@ class DemoDataSeeder extends Seeder
             ]
         );
 
-        ContentBlock::firstOrCreate(['lesson_id' => $lesson1->id, 'order' => 1], ['type' => 'TITLE', 'content' => ['text' => 'El origen de la innovación']]);
-        ContentBlock::firstOrCreate(['lesson_id' => $lesson1->id, 'order' => 2], ['type' => 'TEXT', 'content' => ['html' => '<p>BEX nace de la necesidad de modernizar los procesos empresariales a través de software intuitivo, potente y escalable.</p>']]);
-        ContentBlock::firstOrCreate(['lesson_id' => $lesson1->id, 'order' => 3], ['type' => 'video', 'content' => 'https://www.youtube.com/embed/dQw4w9WgXcQ']);
+        ContentBlock::firstOrCreate(['blockable_id' => $lesson1->id, 'blockable_type' => Lesson::class, 'order' => 1], ['type' => 'TITLE', 'content' => ['text' => 'El origen de la innovación']]);
+        ContentBlock::firstOrCreate(['blockable_id' => $lesson1->id, 'blockable_type' => Lesson::class, 'order' => 2], ['type' => 'TEXT', 'content' => ['html' => '<p>BEX nace de la necesidad de modernizar los procesos empresariales a través de software intuitivo, potente y escalable.</p>']]);
+        ContentBlock::firstOrCreate(['blockable_id' => $lesson1->id, 'blockable_type' => Lesson::class, 'order' => 3], ['type' => 'video', 'content' => 'https://www.youtube.com/embed/dQw4w9WgXcQ']);
 
         $lesson2 = Lesson::firstOrCreate(
             ['slug' => 'valores-clave'],
@@ -133,7 +133,7 @@ class DemoDataSeeder extends Seeder
             ]
         );
 
-        ContentBlock::firstOrCreate(['lesson_id' => $lesson2->id, 'order' => 1], ['type' => 'KEY_CONCEPT', 'content' => ['title' => 'Agilidad Radical', 'description' => 'Entregamos valor rápido y nos adaptamos a los cambios.']]);
+        ContentBlock::firstOrCreate(['blockable_id' => $lesson2->id, 'blockable_type' => Lesson::class, 'order' => 1], ['type' => 'KEY_CONCEPT', 'content' => ['title' => 'Agilidad Radical', 'description' => 'Entregamos valor rápido y nos adaptamos a los cambios.']]);
 
         // Create a Quiz
         $quiz = Quiz::firstOrCreate(
