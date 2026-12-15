@@ -5,7 +5,7 @@ import { PageProps } from '@/types';
 import { Input } from '@/Components/ui/input';
 import { Button } from '@/Components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/Components/ui/card';
-import { Search, Book, FileText, ArrowRight, Loader2, Calendar } from 'lucide-react';
+import { Search, Book, FileText, ArrowRight, Loader2, Calendar, Heart, MessageSquare } from 'lucide-react';
 import axios from 'axios';
 import { debounce } from 'lodash';
 import { Badge } from '@/Components/ui/badge';
@@ -128,6 +128,17 @@ export default function Index({ auth, latestPublications }: PageProps<{ latestPu
                                                             ))}
                                                         </div>
                                                     )}
+
+                                                    <div className="flex items-center gap-4 mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500">
+                                                        <span className="inline-flex items-center gap-1">
+                                                            <Heart className="h-3.5 w-3.5 text-[#F05A28]" />
+                                                            {pub.likes_count ?? 0}
+                                                        </span>
+                                                        <span className="inline-flex items-center gap-1">
+                                                            <MessageSquare className="h-3.5 w-3.5 text-gray-400" />
+                                                            {pub.comments_count ?? 0}
+                                                        </span>
+                                                    </div>
                                                 </div>
                                                 <div className="ml-4 flex-shrink-0 pt-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                                     <ArrowRight className="h-6 w-6 text-bex-primary" />
@@ -172,9 +183,21 @@ export default function Index({ auth, latestPublications }: PageProps<{ latestPu
                                                 {pub.excerpt || 'Haz clic para leer el contenido completo de esta publicación...'}
                                             </p>
                                             
-                                            <div className="flex justify-end items-center text-sm font-medium text-bex-primary">
-                                                <span>Leer más</span>
-                                                <ArrowRight className="h-4 w-4 ml-1 transform group-hover:translate-x-1 transition-transform" />
+                                            <div className="flex justify-between items-center pt-3 border-t border-gray-100 text-sm">
+                                                <div className="flex items-center gap-3 text-xs text-gray-500">
+                                                    <span className="inline-flex items-center gap-1">
+                                                        <Heart className="h-3.5 w-3.5 text-[#F05A28]" />
+                                                        {pub.likes_count ?? 0}
+                                                    </span>
+                                                    <span className="inline-flex items-center gap-1">
+                                                        <MessageSquare className="h-3.5 w-3.5 text-gray-400" />
+                                                        {pub.comments_count ?? 0}
+                                                    </span>
+                                                </div>
+                                                <div className="flex items-center font-medium text-bex-primary">
+                                                    <span>Leer más</span>
+                                                    <ArrowRight className="h-4 w-4 ml-1 transform group-hover:translate-x-1 transition-transform" />
+                                                </div>
                                             </div>
                                         </CardContent>
                                     </Card>

@@ -66,6 +66,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/wikibex/search', [\App\Http\Controllers\WikiBexController::class, 'search'])->name('wikibex.search');
         Route::get('/wikibex', [\App\Http\Controllers\WikiBexController::class, 'index'])->name('wikibex.index');
         Route::get('/wikibex/{id}', [\App\Http\Controllers\WikiBexController::class, 'show'])->name('wikibex.show');
+        Route::post('/wikibex/{id}/like', [\App\Http\Controllers\WikiBexController::class, 'toggleLike'])->name('wikibex.like');
+        Route::post('/wikibex/{id}/comments', [\App\Http\Controllers\WikiBexController::class, 'storeComment'])->name('wikibex.comments.store');
+        Route::delete('/wikibex/{id}/comments/{comment}', [\App\Http\Controllers\WikiBexController::class, 'destroyComment'])->name('wikibex.comments.destroy');
     });
 
     // CMS Admin Routes

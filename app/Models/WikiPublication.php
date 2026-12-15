@@ -44,4 +44,14 @@ class WikiPublication extends Model
     {
         return $this->contentBlocks();
     }
+
+    public function likes()
+    {
+        return $this->hasMany(WikiPublicationLike::class, 'wiki_publication_id');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(WikiPublicationComment::class, 'wiki_publication_id');
+    }
 }
