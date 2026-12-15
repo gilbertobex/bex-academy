@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
             'username' => 'admin',
             'email' => 'admin@bexsoluciones.com',
             'password' => Hash::make('temporal123'),
-            'type' => 'interno',
+            'type' => 'INTERNAL',
             'status' => true,
         ]);
         
